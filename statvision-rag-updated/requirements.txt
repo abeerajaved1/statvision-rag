@@ -1,0 +1,51 @@
+# Core
+python-dotenv>=1.0.0
+pydantic>=2.0.0
+pydantic-settings>=2.0.0
+
+# ML / Embeddings
+torch>=2.0.0
+transformers>=4.40.0
+sentence-transformers>=2.7.0
+accelerate>=0.30.0
+
+# Vector DB
+chromadb>=0.5.0
+
+# RAG Framework
+langchain>=0.2.0
+langchain-community>=0.2.0
+langchain-chroma>=0.1.0
+
+# PDF / Document Parsing
+PyMuPDF>=1.24.0
+unstructured>=0.14.0
+pdf2image>=1.17.0
+pillow>=10.0.0
+
+# Audio
+openai-whisper>=20231117
+
+# OCR
+pytesseract>=0.3.10
+easyocr>=1.7.0
+
+# LLM Client
+ollama>=0.2.0
+
+# Web UI
+streamlit>=1.35.0
+
+# API (optional)
+fastapi>=0.111.0
+uvicorn>=0.30.0
+
+# Utilities
+numpy>=1.26.0
+pandas>=2.0.0
+scikit-learn>=1.5.0
+tqdm>=4.66.0
+requests>=2.32.0
+
+# Testing
+pytest>=8.0.0

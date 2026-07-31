@@ -1,0 +1,40 @@
+FROM python:3.11-slim
+
+WORKDIR /app
+
+ENV PYTHONDONTWRITEBYTECODE=1
+ENV PYTHONUNBUFFERED=1
+# HF Spaces containers run as a non-root user with HOME=/app, keep Ollama's
+# data there so it isn't blocked by filesystem permissions.
+ENV OLLAMA_MODELS=/app/data/ollama
+ENV HOME=/app
+
+# System dependencies + Ollama
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    tesseract-ocr \
+    libtesseract-dev \
+    poppler-utils \
+    ffmpeg \
+    curl \
+    git \
+    && curl -fsSL https://ollama.com/install.sh | sh \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY requirements.txt .
+RUN pip install --no-cache-dir --upgrade pip \
+    && pip install --no-cache-dir -r requirements.txt
+
+COPY . .
+RUN chmod +x start.sh \
+    && mkdir -p data/raw data/processed data/vector_db data/hf_cache data/ollama \
+    && chmod -R 777 /app
+
+# Defaults tuned for the free CPU tier: a 1B text model, vision disabled.
+ENV OLLAMA_BASE_URL=http://localhost:11434
+ENV OLLAMA_TEXT_MODEL=llama3.2:1b
+ENV ENABLE_VISION=false
+ENV WHISPER_MODEL=tiny
+
+EXPOSE 8501
+
+CMD ["./start.sh"]

@@ -1,0 +1,15 @@
+{system_prompt}
+
+## Skills & Persona
+{skills}
+
+## Retrieved Context
+The following context was retrieved from the user's documents. Use it to answer the question. If the context does not contain the answer, say "The uploaded documents do not contain information about this specific question."
+
+{context}
+
+## User Question
+{query}
+
+## Answer
+Provide a direct, helpful answer based on the context above. Cite page numbers and figure numbers when possible.

@@ -1,0 +1,32 @@
+version: "3.8"
+
+services:
+  ollama:
+    image: ollama/ollama:latest
+    container_name: statvision-ollama
+    volumes:
+      - ollama_data:/root/.ollama
+    ports:
+      - "11434:11434"
+    restart: unless-stopped
+
+  statvision:
+    build: .
+    container_name: statvision-rag
+    ports:
+      - "8501:8501"
+    environment:
+      - OLLAMA_BASE_URL=http://ollama:11434
+      - APP_HOST=0.0.0.0
+      - APP_PORT=8501
+      - VECTOR_DB_HOST=localhost
+      - VECTOR_DB_PORT=8000
+    volumes:
+      - ./data:/app/data
+      - ./config:/app/config
+    depends_on:
+      - ollama
+    restart: unless-stopped
+
+volumes:
+  ollama_data:
